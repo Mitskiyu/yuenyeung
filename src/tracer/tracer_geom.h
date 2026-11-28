@@ -5,6 +5,7 @@
 #include "base/base_types.h"
 
 #include <cmath>
+#include <limits>
 #include <optional>
 
 namespace pt {
@@ -12,12 +13,6 @@ namespace pt {
 struct ray {
   v3f32 origin;
   v3f32 dir;
-};
-
-struct sphere {
-  v3f32 center;
-  f32   radius;
-  u16   mat_idx;
 };
 
 struct hit {
@@ -31,6 +26,12 @@ struct hit {
 inline v3f32 at(ray r, f32 t) {
   return r.origin + t * r.dir;
 }
+
+struct sphere {
+  v3f32 center;
+  f32   radius;
+  u16   mat_idx;
+};
 
 inline std::optional<hit> isect(sphere s, ray r, interval t_range) {
   v3f32 oc = s.center - r.origin;
@@ -59,6 +60,48 @@ inline std::optional<hit> isect(sphere s, ray r, interval t_range) {
              .p       = p,
              .t       = root,
              .mat_idx = s.mat_idx,
+             .outside = outside};
+}
+
+struct triangle {
+  v3f32 v[3];
+  u16   mat_idx;
+};
+
+inline std::optional<hit> isect(const triangle &tr, ray r, interval t_range) {
+  v3f32 edge_u = tr.v[1] - tr.v[0];
+  v3f32 edge_v = tr.v[2] - tr.v[0];
+
+  v3f32 dir_cross_v = cross(r.dir, edge_v);
+  f32   det         = dot(edge_u, dir_cross_v);
+
+  constexpr f32 threshold = std::numeric_limits<f32>::epsilon();
+  if (std::abs(det) < threshold)
+    return std::nullopt;
+
+  f32   inv_det    = 1 / det;
+  v3f32 rel_origin = r.origin - tr.v[0];
+
+  f32 u = inv_det * dot(rel_origin, dir_cross_v);
+  if (u < -threshold || u > 1 + threshold)
+    return std::nullopt;
+
+  v3f32 rel_cross_u = cross(rel_origin, edge_u);
+  f32   v           = inv_det * dot(r.dir, rel_cross_u);
+  if (v < -threshold || u + v - 1 > threshold)
+    return std::nullopt;
+
+  f32 t = inv_det * dot(edge_v, rel_cross_u);
+  if (!surrounds(t_range, t))
+    return std::nullopt;
+
+  v3f32 outward = unit(cross(edge_u, edge_v));
+  bool  outside = dot(r.dir, outward) < 0;
+
+  return hit{.normal  = outside ? outward : -outward,
+             .p       = at(r, t),
+             .t       = t,
+             .mat_idx = tr.mat_idx,
              .outside = outside};
 }
 } // namespace pt
