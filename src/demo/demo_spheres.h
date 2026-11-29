@@ -4,16 +4,11 @@
 #include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_random.h"
+#include "demo/demo_setup.h"
 #include "tracer/tracer_material.h"
-#include "tracer/tracer_render.h"
 #include "tracer/tracer_scene.h"
 
 namespace demo {
-
-struct setup {
-  pt::scene       world;
-  pt::camera_desc desc;
-};
 
 inline setup spheres() {
   setup s;
