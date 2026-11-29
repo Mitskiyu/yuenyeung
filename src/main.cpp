@@ -1,10 +1,12 @@
 #include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_time.h"
-#include "demo/demo_spheres.h"
+#include "demo/demo_bunny.h"
+#include "demo/demo_setup.h"
 #include "tracer/tracer_color.h"
 #include "tracer/tracer_render.h"
 
+#include "obj/obj_parser.cpp"
 #include "tracer/tracer_render.cpp"
 #if _WIN32
 #include "win32/win32_base.cpp"
@@ -15,7 +17,7 @@
 #include <vector>
 
 int main() {
-  demo::setup d         = demo::spheres();
+  demo::setup d         = demo::bunny();
   d.desc.aspect_ratio   = 16.0f / 9.0f;
   d.desc.img_width      = 1200;
   d.desc.max_depth      = 50;
