@@ -1,12 +1,12 @@
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 
-#include "base/base_os.h"
+#include "base/base_time.h"
 #include "base/base_types.h"
 
 #include <windows.h>
 
-u64 time_now_us() {
+u64 os_time_now_us() {
   static u64 freq = [] {
     LARGE_INTEGER f;
     QueryPerformanceFrequency(&f);
