@@ -1,8 +1,8 @@
 #ifndef YUENYEUNG_OBJ_PARSER_H
 #define YUENYEUNG_OBJ_PARSER_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
-#include "base/base_types.h"
 
 #include <string_view>
 #include <vector>

@@ -1,8 +1,8 @@
 #ifndef YUENYEUNG_TRACER_SCENE_H
 #define YUENYEUNG_TRACER_SCENE_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
-#include "base/base_types.h"
 #include "tracer/tracer_geom.h"
 #include "tracer/tracer_material.h"
 

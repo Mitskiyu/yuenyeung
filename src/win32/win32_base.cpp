@@ -1,8 +1,8 @@
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 
+#include "base/base_core.h"
 #include "base/base_time.h"
-#include "base/base_types.h"
 
 #include <windows.h>
 

@@ -1,8 +1,8 @@
 #ifndef YUENYEUNG_BASE_RANDOM_H
 #define YUENYEUNG_BASE_RANDOM_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
-#include "base/base_types.h"
 
 #include <cmath>
 #include <limits>

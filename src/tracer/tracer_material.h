@@ -1,9 +1,9 @@
 #ifndef YUENYEUNG_TRACER_MATERIAL_H
 #define YUENYEUNG_TRACER_MATERIAL_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_random.h"
-#include "base/base_types.h"
 
 #include <algorithm>
 #include <cmath>

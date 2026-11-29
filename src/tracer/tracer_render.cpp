@@ -1,8 +1,8 @@
 #include "tracer/tracer_render.h"
 
+#include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_random.h"
-#include "base/base_types.h"
 #include "tracer/tracer_geom.h"
 #include "tracer/tracer_material.h"
 #include "tracer/tracer_scene.h"

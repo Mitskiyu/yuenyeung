@@ -1,9 +1,9 @@
 #ifndef YUENYEUNG_DEMO_SPHERES_H
 #define YUENYEUNG_DEMO_SPHERES_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_random.h"
-#include "base/base_types.h"
 #include "tracer/tracer_material.h"
 #include "tracer/tracer_render.h"
 #include "tracer/tracer_scene.h"

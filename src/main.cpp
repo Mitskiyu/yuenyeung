@@ -1,6 +1,6 @@
+#include "base/base_core.h"
 #include "base/base_math.h"
-#include "base/base_os.h"
-#include "base/base_types.h"
+#include "base/base_time.h"
 #include "demo/demo_spheres.h"
 #include "tracer/tracer_color.h"
 #include "tracer/tracer_render.h"
@@ -22,11 +22,11 @@ int main() {
   d.desc.samples_per_px = 100;
   pt::camera cam        = pt::make_camera(d.desc);
 
-  u64 before = time_now_us();
+  u64 before = os_time_now_us();
 
   std::vector<v3f32> pixels = pt::render(d.world, cam);
 
-  f64 total = static_cast<f64>(time_now_us() - before) / 1e6;
+  f64 total = static_cast<f64>(os_time_now_us() - before) / 1e6;
   std::println(stderr, "{:.3f}s", total);
 
   pt::write_ppm(pixels, cam.img_width, cam.img_height);

@@ -1,8 +1,8 @@
 #ifndef YUENYEUNG_TRACER_GEOM_H
 #define YUENYEUNG_TRACER_GEOM_H
 
+#include "base/base_core.h"
 #include "base/base_math.h"
-#include "base/base_types.h"
 
 #include <cmath>
 #include <limits>
