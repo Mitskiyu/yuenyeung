@@ -9,7 +9,7 @@
 #include <random>
 
 inline f32 rand_f32() {
-  static std::uniform_real_distribution<f32> dist(0.0f, 1.0f);
+  static std::uniform_real_distribution<f32> dist(0, 1);
   static std::mt19937                        gen{};
   return dist(gen);
 }

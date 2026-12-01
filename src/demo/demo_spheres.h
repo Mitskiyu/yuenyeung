@@ -28,12 +28,12 @@ inline setup spheres() {
         continue;
 
       if (choose_mat < 0.8f) {
-        v3f32 albedo = rand_v3f32(0.0f, 1.0f) * rand_v3f32(0.0f, 1.0f);
+        v3f32 albedo = rand_v3f32(0, 1) * rand_v3f32(0, 1);
         u16   idx    = pt::add_material(s.world, pt::make_matte(albedo));
         pt::add_sphere(s.world, center, 0.2f, idx);
       } else if (choose_mat < 0.95f) {
-        v3f32 albedo = rand_v3f32(0.5f, 1.0f);
-        f32   fuzz   = rand_f32(0.0f, 0.5f);
+        v3f32 albedo = rand_v3f32(0.5f, 1);
+        f32   fuzz   = rand_f32(0, 0.5f);
         u16   idx    = pt::add_material(s.world, pt::make_metal(albedo, fuzz));
         pt::add_sphere(s.world, center, 0.2f, idx);
       } else {

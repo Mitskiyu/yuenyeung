@@ -62,7 +62,7 @@ struct v3f32 {
   }
 
   v3f32 &operator/=(f32 s) {
-    return *this *= 1.0f / s;
+    return *this *= 1 / s;
   }
 };
 
