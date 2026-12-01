@@ -49,7 +49,8 @@ bool os_mem_commit(void *mem, u64 size) {
 }
 
 void os_mem_decommit(void *mem, u64 size) {
-  VirtualFree(mem, size, MEM_DECOMMIT);
+  [[maybe_unused]] BOOL ok = VirtualFree(mem, size, MEM_DECOMMIT);
+  assert(ok);
 }
 
 static u16 *to_wide(mem_arena *arena, std::string_view str) {
