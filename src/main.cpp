@@ -19,16 +19,20 @@
 #include <vector>
 
 int main() {
-  demo::setup d         = demo::bunny();
-  d.desc.aspect_ratio   = 16.0f / 9.0f;
-  d.desc.img_width      = 1200;
-  d.desc.max_depth      = 50;
-  d.desc.samples_per_px = 100;
-  pt::camera cam        = pt::make_camera(d.desc);
+  demo::setup     demo_setup = demo::bunny();
+  pt::render_desc r_desc{
+      .aspect_ratio   = 16.0f / 9.0f,
+      .img_width      = 1200,
+      .max_depth      = 50,
+      .samples_per_px = 100,
+  };
+
+  pt::camera cam =
+      pt::make_camera(demo_setup.desc, r_desc.img_width, r_desc.aspect_ratio);
 
   u64 before = os_time_now_us();
 
-  std::vector<v3f32> pixels = pt::render(d.world, cam);
+  std::vector<v3f32> pixels = pt::render(demo_setup.world, cam, r_desc);
 
   f64 total = static_cast<f64>(os_time_now_us() - before) / 1e6;
   std::println(stderr, "{:.3f}s", total);

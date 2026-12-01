@@ -52,12 +52,12 @@ inline setup spheres() {
   pt::add_sphere(s.world, {4, 1, 0}, 1, metal_bronze);
 
   s.desc = {
-      .defocus_ang = 0.6f,
-      .focus_dist  = 10,
-      .vfov        = 20,
-      .up          = {0, 1, 0},
       .center      = {13, 2, 3},
       .target      = {0, 0, 0},
+      .up          = {0, 1, 0},
+      .vfov        = 20,
+      .focus_dist  = 10,
+      .defocus_ang = 0.6f,
   };
 
   return s;

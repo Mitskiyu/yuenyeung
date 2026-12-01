@@ -41,12 +41,12 @@ inline setup bunny() {
   }
 
   s.desc = {
-      .defocus_ang = 0,
-      .focus_dist  = 4,
-      .vfov        = 30,
-      .up          = {0, 1, 0},
       .center      = {0, 1, 4},
       .target      = {-0.15f, 0.83f, 0.07f},
+      .up          = {0, 1, 0},
+      .vfov        = 30,
+      .focus_dist  = 4,
+      .defocus_ang = 0,
   };
 
   return s;
