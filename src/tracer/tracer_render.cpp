@@ -69,8 +69,8 @@ camera make_camera(const camera_desc &desc, i32 img_width, f32 aspect_ratio) {
   v3f32 vp_x = vp_width * u;
   v3f32 vp_y = vp_height * -v;
 
-  v3f32 px_dt_x = vp_x / img_width;
-  v3f32 px_dt_y = vp_y / img_height;
+  v3f32 px_dt_x = vp_x / static_cast<f32>(img_width);
+  v3f32 px_dt_y = vp_y / static_cast<f32>(img_height);
 
   v3f32 vp_ul     = desc.center - (desc.focus_dist * w) - vp_x / 2 - vp_y / 2;
   v3f32 px_origin = vp_ul + 0.5f * (px_dt_x + px_dt_y);
