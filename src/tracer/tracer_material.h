@@ -14,9 +14,9 @@ namespace pt {
 enum class material_kind : u8 { matte, metal, dielectric };
 
 struct material {
-  v3f32 albedo;
-  f32   fuzz;
-  f32   ior;
+  v3f32 albedo{};
+  f32   fuzz{};
+  f32   ior = 1;
 
   material_kind kind;
 };
