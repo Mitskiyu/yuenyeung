@@ -11,7 +11,7 @@
 
 namespace obj {
 
-template <typename T> inline T to_number(std::string_view token) {
+template <typename T> static T to_number(std::string_view token) {
   T    val{};
   auto begin = token.data();
   auto end   = token.data() + token.size();
@@ -22,7 +22,7 @@ template <typename T> inline T to_number(std::string_view token) {
   return val;
 }
 
-inline std::string_view next_split(std::string_view &str,
+static std::string_view next_split(std::string_view &str,
                                    std::string_view  delims) {
   while (!str.empty()) {
     usize sep   = str.find_first_of(delims);
