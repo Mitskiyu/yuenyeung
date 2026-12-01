@@ -8,8 +8,10 @@
 
 #include "obj/obj_parser.cpp"
 #include "tracer/tracer_render.cpp"
-#if _WIN32
+#if defined(_WIN32)
 #include "win32/win32_base.cpp"
+#elif defined(__APPLE__)
+#include "macos/macos_base.cpp"
 #endif
 
 #include <cstdio>
