@@ -39,7 +39,7 @@ struct camera {
   v3f32 defocus_disk_x, defocus_disk_y;
 };
 
-camera make_camera(const camera_desc &desc, i32 img_width, f32 aspect_ratio);
+camera camera_make(const camera_desc &desc, i32 img_width, f32 aspect_ratio);
 std::vector<v3f32> render(const scene &world, const camera &cam,
                           render_desc desc);
 } // namespace pt

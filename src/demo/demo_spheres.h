@@ -13,11 +13,12 @@ namespace demo {
 inline setup spheres() {
   setup s;
 
-  u16 matte_gray =
-      pt::add_material(s.world, pt::make_matte({0.5f, 0.5f, 0.5f}));
-  u16 dielectric_glass = pt::add_material(s.world, pt::make_dielectric(1.5f));
+  u16 matte_gray = pt::scene_add_material(
+      s.world, pt::material_make_matte({0.5f, 0.5f, 0.5f}));
+  u16 dielectric_glass =
+      pt::scene_add_material(s.world, pt::material_make_dielectric(1.5f));
 
-  pt::add_sphere(s.world, {0, -1000, 0}, 1000, matte_gray);
+  pt::scene_add_sphere(s.world, {0, -1000, 0}, 1000, matte_gray);
 
   for (i32 a = -11; a < 11; a++) {
     for (i32 b = -11; b < 11; b++) {
@@ -29,27 +30,29 @@ inline setup spheres() {
 
       if (choose_mat < 0.8f) {
         v3f32 albedo = rand_v3f32(0, 1) * rand_v3f32(0, 1);
-        u16   idx    = pt::add_material(s.world, pt::make_matte(albedo));
-        pt::add_sphere(s.world, center, 0.2f, idx);
+        u16   idx =
+            pt::scene_add_material(s.world, pt::material_make_matte(albedo));
+        pt::scene_add_sphere(s.world, center, 0.2f, idx);
       } else if (choose_mat < 0.95f) {
         v3f32 albedo = rand_v3f32(0.5f, 1);
         f32   fuzz   = rand_f32(0, 0.5f);
-        u16   idx    = pt::add_material(s.world, pt::make_metal(albedo, fuzz));
-        pt::add_sphere(s.world, center, 0.2f, idx);
+        u16   idx    = pt::scene_add_material(s.world,
+                                              pt::material_make_metal(albedo, fuzz));
+        pt::scene_add_sphere(s.world, center, 0.2f, idx);
       } else {
-        pt::add_sphere(s.world, center, 0.2f, dielectric_glass);
+        pt::scene_add_sphere(s.world, center, 0.2f, dielectric_glass);
       }
     }
   }
 
-  u16 matte_brown =
-      pt::add_material(s.world, pt::make_matte({0.4f, 0.2f, 0.1f}));
-  u16 metal_bronze =
-      pt::add_material(s.world, pt::make_metal({0.7f, 0.6f, 0.5f}, 0));
+  u16 matte_brown = pt::scene_add_material(
+      s.world, pt::material_make_matte({0.4f, 0.2f, 0.1f}));
+  u16 metal_bronze = pt::scene_add_material(
+      s.world, pt::material_make_metal({0.7f, 0.6f, 0.5f}, 0));
 
-  pt::add_sphere(s.world, {0, 1, 0}, 1, dielectric_glass);
-  pt::add_sphere(s.world, {-4, 1, 0}, 1, matte_brown);
-  pt::add_sphere(s.world, {4, 1, 0}, 1, metal_bronze);
+  pt::scene_add_sphere(s.world, {0, 1, 0}, 1, dielectric_glass);
+  pt::scene_add_sphere(s.world, {-4, 1, 0}, 1, matte_brown);
+  pt::scene_add_sphere(s.world, {4, 1, 0}, 1, metal_bronze);
 
   s.desc = {
       .center      = {13, 2, 3},

@@ -56,7 +56,7 @@ void os_mem_decommit(void *mem, u64 size) {
 static u16 *to_wide(mem_arena *arena, std::string_view str) {
   i32  len  = MultiByteToWideChar(CP_UTF8, 0, str.data(),
                                   static_cast<i32>(str.size()), nullptr, 0);
-  u16 *wide = push_array<u16>(arena, len + 1);
+  u16 *wide = arena_push_array<u16>(arena, len + 1);
   MultiByteToWideChar(CP_UTF8, 0, str.data(), static_cast<i32>(str.size()),
                       reinterpret_cast<wchar_t *>(wide), len);
   wide[len] = 0;
@@ -65,7 +65,7 @@ static u16 *to_wide(mem_arena *arena, std::string_view str) {
 }
 
 // TODO: scratch arena
-std::string_view os_read_file(mem_arena *arena, std::string_view path) {
+std::string_view os_file_read(mem_arena *arena, std::string_view path) {
   u16   *wide_path = to_wide(arena, path);
   HANDLE file      = CreateFileW(reinterpret_cast<wchar_t *>(wide_path),
                                  GENERIC_READ, FILE_SHARE_READ, nullptr,
@@ -79,7 +79,7 @@ std::string_view os_read_file(mem_arena *arena, std::string_view path) {
   if (file_size > MAXDWORD)
     log_fatal("failed to read '{}': too big", path);
 
-  char *buf = push_array<char>(arena, file_size, false);
+  char *buf = arena_push_array<char>(arena, file_size, false);
   DWORD bytes_read{};
   ReadFile(file, buf, static_cast<DWORD>(file_size), &bytes_read, nullptr);
   CloseHandle(file);

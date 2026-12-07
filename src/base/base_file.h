@@ -5,6 +5,6 @@
 
 #include <string_view>
 
-std::string_view os_read_file(mem_arena *arena, std::string_view path);
+std::string_view os_file_read(mem_arena *arena, std::string_view path);
 
 #endif

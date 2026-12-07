@@ -47,7 +47,7 @@ inline void arena_release(mem_arena *arena) {
   os_mem_release(arena, arena->reserve_size);
 }
 
-inline u64 arena_get_pos(mem_arena *arena) {
+inline u64 arena_pos(mem_arena *arena) {
   return arena->pos;
 }
 
@@ -86,7 +86,7 @@ inline void arena_pop(mem_arena *arena, u64 size) {
 }
 
 inline void arena_pop_to(mem_arena *arena, u64 pos) {
-  u64 cur_pos = arena_get_pos(arena);
+  u64 cur_pos = arena_pos(arena);
   pos         = std::min(pos, cur_pos);
 
   arena_pop(arena, cur_pos - pos);
@@ -97,14 +97,14 @@ inline void arena_clear(mem_arena *arena) {
 }
 
 template <typename T>
-inline T *push_array(mem_arena *arena, u64 count, bool zero = true) {
+inline T *arena_push_array(mem_arena *arena, u64 count, bool zero = true) {
   void *res = arena_push(arena, sizeof(T) * count, alignof(T), zero);
   return static_cast<T *>(res);
 }
 
 template <typename T>
-inline T *push_struct(mem_arena *arena, bool zero = true) {
-  return push_array<T>(arena, 1, zero);
+inline T *arena_push_struct(mem_arena *arena, bool zero = true) {
+  return arena_push_array<T>(arena, 1, zero);
 }
 
 #endif

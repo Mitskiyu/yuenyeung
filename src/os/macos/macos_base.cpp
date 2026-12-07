@@ -48,9 +48,9 @@ void os_mem_decommit(void *mem, u64 size) {
 }
 
 // TODO: scratch arena
-std::string_view os_read_file(mem_arena *arena, std::string_view path) {
+std::string_view os_file_read(mem_arena *arena, std::string_view path) {
   usize len = path.size();
-  char *str = push_array<char>(arena, len + 1, true);
+  char *str = arena_push_array<char>(arena, len + 1, true);
   std::memcpy(str, path.data(), len);
 
   i32 fd = open(str, O_RDONLY);
@@ -65,7 +65,7 @@ std::string_view os_read_file(mem_arena *arena, std::string_view path) {
   if (file_size > INT_MAX)
     log_fatal("failed to read '{}': too big", path);
 
-  char *buf        = push_array<char>(arena, file_size, false);
+  char *buf        = arena_push_array<char>(arena, file_size, false);
   i64   bytes_read = static_cast<i64>(read(fd, buf, file_size));
   close(fd);
 

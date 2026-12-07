@@ -27,7 +27,7 @@ inline v3f32 linear_to_gamma(v3f32 c) {
   return c;
 }
 
-inline std::string write_color(v3f32 color) {
+inline std::string color_format(v3f32 color) {
   color = linear_to_gamma(color);
   f32 r = color.x;
   f32 g = color.y;
@@ -42,11 +42,11 @@ inline std::string write_color(v3f32 color) {
   return std::format("{} {} {}", rb, gb, bb);
 }
 
-inline void write_ppm(const std::vector<v3f32> &pixels, i32 width, i32 height) {
+inline void ppm_write(const std::vector<v3f32> &pixels, i32 width, i32 height) {
   std::println("P3\n{} {}\n255", width, height);
 
   for (v3f32 p : pixels) {
-    std::println("{}", write_color(p));
+    std::println("{}", color_format(p));
   }
 }
 } // namespace pt

@@ -18,26 +18,26 @@ inline setup bunny() {
   setup s;
 
   mem_arena       *file_arena = arena_alloc(GiB(1), KiB(64));
-  std::string_view text = os_read_file(file_arena, "assets/stanford-bunny.obj");
+  std::string_view text = os_file_read(file_arena, "assets/stanford-bunny.obj");
   obj::mesh        mesh = obj::parse(text);
   arena_release(file_arena);
 
-  u16 matte_pink =
-      pt::add_material(s.world, pt::make_matte({0.95f, 0.55f, 0.65f}));
-  u16 matte_gray =
-      pt::add_material(s.world, pt::make_matte({0.5f, 0.5f, 0.5f}));
+  u16 matte_pink = pt::scene_add_material(
+      s.world, pt::material_make_matte({0.95f, 0.55f, 0.65f}));
+  u16 matte_gray = pt::scene_add_material(
+      s.world, pt::material_make_matte({0.5f, 0.5f, 0.5f}));
 
   v3f32 a{-10, 0.02f, -10};
   v3f32 b{-10, 0.02f, 10};
   v3f32 c{10, 0.02f, 10};
   v3f32 d{10, 0.02f, -10};
-  pt::add_triangle(s.world, a, b, c, matte_gray);
-  pt::add_triangle(s.world, a, c, d, matte_gray);
+  pt::scene_add_triangle(s.world, a, b, c, matte_gray);
+  pt::scene_add_triangle(s.world, a, c, d, matte_gray);
 
   for (usize i = 0; i < mesh.indices.size(); i += 3) {
-    pt::add_triangle(s.world, mesh.vertices[mesh.indices[i]],
-                     mesh.vertices[mesh.indices[i + 1]],
-                     mesh.vertices[mesh.indices[i + 2]], matte_pink);
+    pt::scene_add_triangle(s.world, mesh.vertices[mesh.indices[i]],
+                           mesh.vertices[mesh.indices[i + 1]],
+                           mesh.vertices[mesh.indices[i + 2]], matte_pink);
   }
 
   s.desc = {

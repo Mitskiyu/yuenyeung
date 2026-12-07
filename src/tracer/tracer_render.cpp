@@ -23,7 +23,7 @@ static v3f32 sample_defocus_disk(const camera &cam) {
   return cam.center + (p.x * cam.defocus_disk_x) + (p.y * cam.defocus_disk_y);
 }
 
-static ray get_ray(const camera &cam, i32 x, i32 y) {
+static ray camera_ray(const camera &cam, i32 x, i32 y) {
   v3f32 offset    = sample_sq();
   v3f32 px_sample = cam.px_origin + (x + offset.x) * cam.px_dt_x +
                     (y + offset.y) * cam.px_dt_y;
@@ -39,7 +39,7 @@ static v3f32 ray_color(const scene &world, ray r, i32 depth) {
     return {0, 0, 0};
 
   constexpr f32 t_min = 0.001f;
-  if (auto h = raycast(world, r, {t_min, inf})) {
+  if (auto h = scene_raycast(world, r, {t_min, inf})) {
     material mat = world.materials[h->mat_idx];
     if (auto b = scatter(mat, r.dir, h->normal, h->outside))
       return b->atten * ray_color(world, ray{h->p, b->dir}, depth - 1);
@@ -53,7 +53,7 @@ static v3f32 ray_color(const scene &world, ray r, i32 depth) {
   return (1 - t) * v3f32{1, 1, 1} + t * v3f32{0.5f, 0.7f, 1};
 }
 
-camera make_camera(const camera_desc &desc, i32 img_width, f32 aspect_ratio) {
+camera camera_make(const camera_desc &desc, i32 img_width, f32 aspect_ratio) {
   i32 img_height = static_cast<i32>(img_width / aspect_ratio);
   img_height     = (img_height < 1) ? 1 : img_height;
 
@@ -102,7 +102,7 @@ std::vector<v3f32> render(const scene &world, const camera &cam,
     for (i32 x{}; x < cam.img_width; x++) {
       v3f32 px_color{0, 0, 0};
       for (i32 sample{}; sample < desc.samples_per_px; sample++) {
-        ray r = get_ray(cam, x, y);
+        ray r = camera_ray(cam, x, y);
         px_color += ray_color(world, r, desc.max_depth);
       }
 

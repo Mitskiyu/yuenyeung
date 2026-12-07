@@ -28,7 +28,7 @@ int main() {
   };
 
   pt::camera cam =
-      pt::make_camera(demo_setup.desc, r_desc.img_width, r_desc.aspect_ratio);
+      pt::camera_make(demo_setup.desc, r_desc.img_width, r_desc.aspect_ratio);
 
   u64 before = os_time_now_us();
 
@@ -37,5 +37,5 @@ int main() {
   f64 total = static_cast<f64>(os_time_now_us() - before) / 1e6;
   std::println(stderr, "{:.3f}s", total);
 
-  pt::write_ppm(pixels, cam.img_width, cam.img_height);
+  pt::ppm_write(pixels, cam.img_width, cam.img_height);
 }
