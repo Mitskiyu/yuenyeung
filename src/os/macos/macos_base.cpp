@@ -47,15 +47,16 @@ void os_mem_decommit(void *mem, u64 size) {
   assert(adv == 0);
 }
 
-// TODO: scratch arena
 std::string_view os_file_read(mem_arena *arena, std::string_view path) {
-  usize len = path.size();
-  char *str = arena_push_array<char>(arena, len + 1, true);
+  usize len     = path.size();
+  temp  scratch = scratch_begin(arena);
+  char *str     = arena_push_array<char>(scratch.arena, len + 1, true);
   std::memcpy(str, path.data(), len);
 
   i32 fd = open(str, O_RDONLY);
   if (fd == -1)
     log_fatal("failed to open '{}'", path);
+  scratch_end(scratch);
 
   struct stat st{};
   if (fstat(fd, &st) == -1)
