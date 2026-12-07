@@ -14,43 +14,42 @@
 
 namespace demo {
 
-inline setup bunny() {
-  setup s;
-
-  temp             scratch = scratch_begin();
+inline setup bunny(mem_arena *arena) {
+  temp             scratch = scratch_begin(arena);
   std::string_view text =
       os_file_read(scratch.arena, "assets/stanford-bunny.obj");
   obj::mesh mesh = obj::parse(scratch.arena, text);
 
+  pt::scene world = pt::scene_make(arena, 0, mesh.index_count / 3 + 2, 2);
+
   u16 matte_pink = pt::scene_add_material(
-      s.world, pt::material_make_matte({0.95f, 0.55f, 0.65f}));
+      world, pt::material_make_matte({0.95f, 0.55f, 0.65f}));
   u16 matte_gray = pt::scene_add_material(
-      s.world, pt::material_make_matte({0.5f, 0.5f, 0.5f}));
+      world, pt::material_make_matte({0.5f, 0.5f, 0.5f}));
 
   v3f32 a{-10, 0.02f, -10};
   v3f32 b{-10, 0.02f, 10};
   v3f32 c{10, 0.02f, 10};
   v3f32 d{10, 0.02f, -10};
-  pt::scene_add_triangle(s.world, a, b, c, matte_gray);
-  pt::scene_add_triangle(s.world, a, c, d, matte_gray);
+  pt::scene_add_triangle(world, a, b, c, matte_gray);
+  pt::scene_add_triangle(world, a, c, d, matte_gray);
 
-  for (usize i = 0; i < mesh.index_count; i += 3) {
-    pt::scene_add_triangle(s.world, mesh.vertices[mesh.indices[i]],
+  for (u32 i = 0; i < mesh.index_count; i += 3) {
+    pt::scene_add_triangle(world, mesh.vertices[mesh.indices[i]],
                            mesh.vertices[mesh.indices[i + 1]],
                            mesh.vertices[mesh.indices[i + 2]], matte_pink);
   }
   scratch_end(scratch);
 
-  s.desc = {
-      .center      = {0, 1, 4},
-      .target      = {-0.15f, 0.83f, 0.07f},
-      .up          = {0, 1, 0},
-      .vfov        = 30,
-      .focus_dist  = 4,
-      .defocus_ang = 0,
-  };
-
-  return s;
+  return {.world = world,
+          .desc  = {
+              .center      = {0, 1, 4},
+              .target      = {-0.15f, 0.83f, 0.07f},
+              .up          = {0, 1, 0},
+              .vfov        = 30,
+              .focus_dist  = 4,
+              .defocus_ang = 0,
+          }};
 }
 } // namespace demo
 

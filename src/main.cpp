@@ -21,8 +21,9 @@
 
 int main() {
   scratch_init(GiB(1), KiB(64));
+  mem_arena *perm_arena = arena_alloc(GiB(1), KiB(64));
 
-  demo::setup     demo_setup = demo::bunny();
+  demo::setup     demo_setup = demo::bunny(perm_arena);
   pt::render_desc r_desc{
       .aspect_ratio   = 16.0f / 9.0f,
       .img_width      = 1200,
