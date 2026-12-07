@@ -17,10 +17,11 @@ namespace demo {
 inline setup bunny() {
   setup s;
 
-  mem_arena       *file_arena = arena_alloc(GiB(1), KiB(64));
-  std::string_view text = os_file_read(file_arena, "assets/stanford-bunny.obj");
-  obj::mesh        mesh = obj::parse(text);
-  arena_release(file_arena);
+  temp             scratch = scratch_begin();
+  std::string_view text =
+      os_file_read(scratch.arena, "assets/stanford-bunny.obj");
+  obj::mesh mesh = obj::parse(text);
+  scratch_end(scratch);
 
   u16 matte_pink = pt::scene_add_material(
       s.world, pt::material_make_matte({0.95f, 0.55f, 0.65f}));

@@ -64,14 +64,15 @@ static u16 *to_wide(mem_arena *arena, std::string_view str) {
   return wide;
 }
 
-// TODO: scratch arena
 std::string_view os_file_read(mem_arena *arena, std::string_view path) {
-  u16   *wide_path = to_wide(arena, path);
+  temp   scratch   = scratch_begin(arena);
+  u16   *wide_path = to_wide(scratch.arena, path);
   HANDLE file      = CreateFileW(reinterpret_cast<wchar_t *>(wide_path),
                                  GENERIC_READ, FILE_SHARE_READ, nullptr,
                                  OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
   if (file == INVALID_HANDLE_VALUE)
     log_fatal("failed to open '{}'", path);
+  scratch_end(scratch);
 
   LARGE_INTEGER size{};
   GetFileSizeEx(file, &size);

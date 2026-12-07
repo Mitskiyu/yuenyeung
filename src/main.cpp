@@ -1,3 +1,4 @@
+#include "base/base_arena.h"
 #include "base/base_core.h"
 #include "base/base_math.h"
 #include "base/base_time.h"
@@ -19,6 +20,8 @@
 #include <vector>
 
 int main() {
+  scratch_init(GiB(1), KiB(64));
+
   demo::setup     demo_setup = demo::bunny();
   pt::render_desc r_desc{
       .aspect_ratio   = 16.0f / 9.0f,

@@ -5,6 +5,7 @@
 #include "base/base_log.h"
 
 #include <algorithm>
+#include <cassert>
 #include <cstring>
 
 u32   os_page_size();
@@ -105,6 +106,42 @@ inline T *arena_push_array(mem_arena *arena, u64 count, bool zero = true) {
 template <typename T>
 inline T *arena_push_struct(mem_arena *arena, bool zero = true) {
   return arena_push_array<T>(arena, 1, zero);
+}
+
+struct temp {
+  mem_arena *arena;
+  u64        pos;
+};
+
+inline temp temp_begin(mem_arena *arena) {
+  return {arena, arena_pos(arena)};
+}
+
+inline void temp_end(temp t) {
+  arena_pop_to(t.arena, t.pos);
+}
+
+inline mem_arena *scratch_arenas[2];
+
+inline void scratch_init(u64 reserve_size, u64 commit_size) {
+  scratch_arenas[0] = arena_alloc(reserve_size, commit_size);
+  scratch_arenas[1] = arena_alloc(reserve_size, commit_size);
+}
+
+inline mem_arena *scratch_pick(mem_arena *conflict) {
+  assert(scratch_arenas[0]);
+  if (conflict != scratch_arenas[0])
+    return scratch_arenas[0];
+
+  return scratch_arenas[1];
+}
+
+inline temp scratch_begin(mem_arena *conflict = nullptr) {
+  return temp_begin(scratch_pick(conflict));
+}
+
+inline void scratch_end(temp t) {
+  temp_end(t);
 }
 
 #endif
