@@ -1,5 +1,6 @@
 #include "obj/obj_parser.h"
 
+#include "base/base_arena.h"
 #include "base/base_core.h"
 #include "base/base_log.h"
 #include "base/base_math.h"
@@ -7,7 +8,6 @@
 #include <charconv>
 #include <string_view>
 #include <system_error>
-#include <vector>
 
 namespace obj {
 
@@ -38,12 +38,28 @@ static std::string_view next_split(std::string_view &str,
   return {};
 }
 
-mesh parse(std::string_view str) {
+mesh parse(mem_arena *arena, std::string_view str) {
   mesh res{};
 
+  constexpr std::string_view nl = "\r\n";
   constexpr std::string_view ws = " \t";
+
+  std::string_view rest = str;
+
+  u32 v_lines{}, f_lines{};
+  while (!rest.empty()) {
+    auto line = next_split(rest, nl);
+    auto kind = next_split(line, ws);
+    if (kind == "v")
+      v_lines++;
+    if (kind == "f")
+      f_lines++;
+  }
+
+  res.vertices = arena_push_array<v3f32>(arena, v_lines);
+  res.indices  = arena_push_array<u32>(arena, f_lines * 3);
   while (!str.empty()) {
-    auto line = next_split(str, "\r\n");
+    auto line = next_split(str, nl);
     auto kind = next_split(line, ws);
     if (kind == "v") {
       f32   x = to_number<f32>(next_split(line, ws));
@@ -51,19 +67,19 @@ mesh parse(std::string_view str) {
       f32   z = to_number<f32>(next_split(line, ws));
       v3f32 pos{x, y, z};
 
-      res.vertices.push_back(pos);
+      res.vertices[res.vertex_count++] = pos;
     }
 
-    else if (kind == "f") {
+    if (kind == "f") {
       for (i32 i{}; i < 3; i++) {
         auto corner = next_split(line, ws);
         auto vert   = next_split(corner, "/");
         u32  idx    = to_number<u32>(vert);
 
-        if (idx == 0 || idx > res.vertices.size())
+        if (idx == 0 || idx > res.vertex_count)
           log_fatal("vertex index {} out of range", idx);
 
-        res.indices.push_back(idx - 1);
+        res.indices[res.index_count++] = idx - 1;
       }
     }
   }

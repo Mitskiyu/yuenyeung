@@ -20,8 +20,7 @@ inline setup bunny() {
   temp             scratch = scratch_begin();
   std::string_view text =
       os_file_read(scratch.arena, "assets/stanford-bunny.obj");
-  obj::mesh mesh = obj::parse(text);
-  scratch_end(scratch);
+  obj::mesh mesh = obj::parse(scratch.arena, text);
 
   u16 matte_pink = pt::scene_add_material(
       s.world, pt::material_make_matte({0.95f, 0.55f, 0.65f}));
@@ -35,11 +34,12 @@ inline setup bunny() {
   pt::scene_add_triangle(s.world, a, b, c, matte_gray);
   pt::scene_add_triangle(s.world, a, c, d, matte_gray);
 
-  for (usize i = 0; i < mesh.indices.size(); i += 3) {
+  for (usize i = 0; i < mesh.index_count; i += 3) {
     pt::scene_add_triangle(s.world, mesh.vertices[mesh.indices[i]],
                            mesh.vertices[mesh.indices[i + 1]],
                            mesh.vertices[mesh.indices[i + 2]], matte_pink);
   }
+  scratch_end(scratch);
 
   s.desc = {
       .center      = {0, 1, 4},
