@@ -4,6 +4,7 @@
 #include "base/base_core.h"
 #include "base/base_math.h"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <optional>
@@ -25,6 +26,33 @@ struct hit {
 
 inline v3f32 at(ray r, f32 t) {
   return r.origin + t * r.dir;
+}
+
+struct aabb {
+  v3f32 min, max;
+
+  static const aabb empty;
+};
+
+inline constexpr aabb aabb::empty = aabb{{inf, inf, inf}, {-inf, -inf, -inf}};
+
+inline bool aabb_hit(aabb box, ray r, interval t_range) {
+  f32 t_enter = t_range.min;
+  f32 t_exit  = t_range.max;
+
+  for (u32 a{}; a < 3; a++) {
+    f32 t_at_min = (box.min[a] - r.origin[a]) / r.dir[a];
+    f32 t_at_max = (box.max[a] - r.origin[a]) / r.dir[a];
+    t_enter      = std::max(t_enter, std::min(t_at_min, t_at_max));
+    t_exit       = std::min(t_exit, std::max(t_at_min, t_at_max));
+  }
+
+  return t_enter <= t_exit;
+}
+
+inline void aabb_grow(aabb &box, v3f32 p) {
+  box.min = min(box.min, p);
+  box.max = max(box.max, p);
 }
 
 struct sphere {
@@ -67,6 +95,10 @@ struct triangle {
   v3f32 v[3];
   u16   mat_idx;
 };
+
+inline v3f32 centroid(const triangle &tr) {
+  return (tr.v[0] + tr.v[1] + tr.v[2]) * (1.0f / 3.0f);
+}
 
 inline std::optional<hit> isect(const triangle &tr, ray r, interval t_range) {
   v3f32 edge_u = tr.v[1] - tr.v[0];

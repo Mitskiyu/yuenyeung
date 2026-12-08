@@ -7,6 +7,7 @@
 #include "base/base_math.h"
 #include "demo/demo_setup.h"
 #include "obj/obj_parser.h"
+#include "tracer/tracer_bvh.h"
 #include "tracer/tracer_material.h"
 #include "tracer/tracer_scene.h"
 
@@ -40,6 +41,8 @@ inline setup bunny(mem_arena *arena) {
                            mesh.vertices[mesh.indices[i + 2]], matte_pink);
   }
   scratch_end(scratch);
+
+  world.tree = pt::bvh_build(arena, world.triangles, world.triangle_count);
 
   return {.world = world,
           .desc  = {

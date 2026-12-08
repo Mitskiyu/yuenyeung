@@ -4,6 +4,7 @@
 #include "base/base_arena.h"
 #include "base/base_core.h"
 #include "base/base_math.h"
+#include "tracer/tracer_bvh.h"
 #include "tracer/tracer_geom.h"
 #include "tracer/tracer_material.h"
 
@@ -21,6 +22,8 @@ struct scene {
   u32 sphere_count{}, sphere_cap{};
   u32 triangle_count{}, triangle_cap{};
   u32 material_count{}, material_cap{};
+
+  bvh tree{};
 };
 
 inline u16 scene_add_material(scene &s, material mat) {
@@ -65,12 +68,8 @@ inline std::optional<hit> scene_raycast(const scene &s, ray r,
     }
   }
 
-  for (u32 i{}; i < s.triangle_count; i++) {
-    if (auto h = isect(s.triangles[i], r, {t_range.min, closest})) {
-      best    = h;
-      closest = h->t;
-    }
-  }
+  if (s.tree.nodes_used > 0)
+    bvh_raycast(s.tree, s.triangles, 0, r, t_range.min, best, closest);
 
   return best;
 }

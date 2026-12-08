@@ -4,6 +4,7 @@
 #include "base/base_core.h"
 
 #include <algorithm>
+#include <cassert>
 #include <cmath>
 #include <limits>
 #include <numbers>
@@ -39,6 +40,11 @@ inline f32 clamp(interval iv, f32 x) {
 
 struct v3f32 {
   f32 x, y, z;
+
+  f32 operator[](u32 idx) const {
+    assert(idx < 3);
+    return idx == 0 ? x : idx == 1 ? y : z;
+  }
 
   v3f32 &operator+=(v3f32 b) {
     x += b.x;
@@ -92,6 +98,22 @@ inline v3f32 operator*(v3f32 a, v3f32 b) {
 
 inline v3f32 operator/(v3f32 v, f32 s) {
   return {v.x / s, v.y / s, v.z / s};
+}
+
+inline u32 max_axis(v3f32 v) {
+  u32 axis = 0;
+  for (u32 i = 1; i < 3; i++)
+    if (v[i] > v[axis])
+      axis = i;
+  return axis;
+}
+
+inline v3f32 min(v3f32 a, v3f32 b) {
+  return {std::min(a.x, b.x), std::min(a.y, b.y), std::min(a.z, b.z)};
+}
+
+inline v3f32 max(v3f32 a, v3f32 b) {
+  return {std::max(a.x, b.x), std::max(a.y, b.y), std::max(a.z, b.z)};
 }
 
 inline f32 dot(v3f32 a, v3f32 b) {

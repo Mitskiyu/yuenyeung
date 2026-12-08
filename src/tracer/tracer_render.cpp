@@ -7,6 +7,7 @@
 #include "tracer/tracer_material.h"
 #include "tracer/tracer_scene.h"
 
+#include <cassert>
 #include <cmath>
 #include <cstdio>
 #include <print>
@@ -93,6 +94,7 @@ camera camera_make(const camera_desc &desc, i32 img_width, f32 aspect_ratio) {
 
 std::vector<v3f32> render(const scene &world, const camera &cam,
                           render_desc desc) {
+  assert(world.triangle_count == 0 || world.tree.nodes_used > 0);
   std::vector<v3f32> pixels(cam.img_width * cam.img_height);
 
   f32 px_samples_scale = 1.0f / desc.samples_per_px;
